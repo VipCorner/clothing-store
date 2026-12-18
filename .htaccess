@@ -1,0 +1,17 @@
+# Clothing Store Management System — Apache hardening
+Options -Indexes
+
+# Block direct access to sensitive files
+<FilesMatch "^(db_config\.php|installed\.lock|schema\.sql)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Block browsing into internal directories
+RewriteEngine On
+RewriteRule ^(config|includes|database)/ - [F,L]

@@ -1,0 +1,13 @@
+# Secrets & runtime artifacts — never commit
+config/db_config.php
+config/installed.lock
+
+# Uploads (receipts, logos) are user data
+uploads/*
+!uploads/.gitkeep
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
+backups/*
